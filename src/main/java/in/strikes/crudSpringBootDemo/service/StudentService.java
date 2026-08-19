@@ -10,7 +10,7 @@ import java.util.Optional;
 @Service
 public class StudentService {
 
-    // 1. Removed 'static' keyword
+
     private final StudentRepository studentRepository;
 
     public StudentService(StudentRepository studentRepository) {
@@ -23,13 +23,13 @@ public class StudentService {
         return studentRepository.save(studentReq);
     }
 
-    // READ ONE - Removed 'static'
+    // READ ONE -
     public Student getStudent(Long id) {
         Optional<Student> studentResp = studentRepository.findByIdAndDeletedIsFalse(id);
         return studentResp.orElse(null);
     }
 
-    // READ ALL - Removed 'static'
+    // READ ALL -
     public List<Student> getAllStudent() {
         return studentRepository.findByDeletedIsFalse();
     }

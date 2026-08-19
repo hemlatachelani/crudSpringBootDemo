@@ -30,17 +30,17 @@ public class StudentController {
     // READ ONE - Now uses instance method
     @GetMapping("/get/{id}")
     public ResponseEntity<Student> getStudent(@PathVariable Long id) {
-        Student studentResp = studentService.getStudent(id); // FIXED: Removed static call
+        Student studentResp = studentService.getStudent(id);
         if (studentResp == null) {
             return notFound().build();
         }
         return ok(studentResp);
     }
 
-    // READ ALL - Now uses instance method
+    // READ ALL -
     @GetMapping("/getAll")
     public ResponseEntity<List<Student>> getAllStudent() {
-        List<Student> studentList = studentService.getAllStudent(); // FIXED: Removed static call
+        List<Student> studentList = studentService.getAllStudent();
         return ok(studentList);
     }
 
